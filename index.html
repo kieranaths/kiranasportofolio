@@ -1,516 +1,860 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portofolio Pribadi</title>
+    <title>Kirana Angie Airamichaela — Pelajar</title>
+    
+    <!-- Google Fonts: Playfair Display untuk aksen elegan & Plus Jakarta Sans untuk teks utama -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon Profesional -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfigurasi Tema Kustom Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pinkbg: '#FFF5F7',
+                        pinksoft: '#FFE4E9',
+                        pinkblush: '#F8BBD0',
+                        pinkaccent: '#EC407A',
+                        pinkdark: '#D81B60',
+                        textmain: '#2D2327',
+                        textmuted: '#6D5961',
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(236, 64, 122, 0.12)',
+                        'card': '0 4px 20px -2px rgba(45, 35, 39, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Gaya Tambahan untuk Animasi Halus, Glassmorphism & Bentuk Organik -->
+    <style>
+        body {
+            background-color: #FFF5F7;
+            color: #2D2327;
+            overflow-x: hidden;
+        }
+
+        /* Efek Glassmorphism pada Navbar */
+        .glass-nav {
+            background: rgba(255, 245, 247, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(248, 187, 208, 0.4);
+        }
+
+        /* Animasi Bentuk Organik Melayang */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        /* Animasi Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Bingkai Foto Organik */
+        .blob-frame {
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            transition: all 0.6s ease-in-out;
+        }
+        .blob-frame:hover {
+            border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%;
+        }
+
+        /* Custom Scrollbar Soft Pink */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF5F7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F8BBD0;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #EC407A;
+        }
+    </style>
 </head>
- 
-<body style="
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f1f5f9;
-    color: #1e293b;
-">
- 
-    <!-- Bagian Header -->
-    <header style="
-        background-color: #d470a2;
-        color: white;
-        text-align: center;
-        padding: 30px 20px;
-    ">
-        <h1 style="margin: 0;">Portofolio Saya</h1>
-        <p style="margin-bottom: 0;">
-            Pelajar | Calon Mahasiswa Ekonomi Bisnis
-        </p>
+<body class="antialiased selection:bg-pinkblush selection:text-textmain">
+
+    <!-- ==================== 1. NAVBAR RESPONSIF ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 glass-nav transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo / Brand -->
+                <a href="#beranda" class="flex items-center gap-2 group">
+                    <span class="font-serif font-bold text-xl tracking-tight text-textmain">
+                        Kirana Angie <span class="text-pinkaccent">.</span>
+                    </span>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#beranda" class="text-sm font-medium text-textmain hover:text-pinkaccent transition-colors">Beranda</a>
+                    <a href="#tentang" class="text-sm font-medium text-textmain hover:text-pinkaccent transition-colors">Tentang</a>
+                    <a href="#keahlian" class="text-sm font-medium text-textmain hover:text-pinkaccent transition-colors">Keahlian</a>
+                    <a href="#proyek" class="text-sm font-medium text-textmain hover:text-pinkaccent transition-colors">Proyek</a>
+                </nav>
+
+                <!-- Tombol CTA Desktop -->
+                <div class="hidden md:block">
+                    <a href="#kontak" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-pinkaccent hover:bg-pinkdark text-white text-sm font-semibold shadow-soft transition-all duration-300 hover:-translate-y-0.5">
+                        <span>Kontak Saya</span>
+                        <i class="fa-solid fa-sparkles text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Tombol Hamburger Mobile -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl text-textmain hover:bg-pinksoft transition-colors focus:outline-none">
+                    <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-pinkblush/50 px-4 pt-2 pb-6 space-y-2 shadow-soft">
+            <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-textmain hover:bg-pinksoft hover:text-pinkaccent transition-colors">Beranda</a>
+            <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-textmain hover:bg-pinksoft hover:text-pinkaccent transition-colors">Tentang</a>
+            <a href="#keahlian" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-textmain hover:bg-pinksoft hover:text-pinkaccent transition-colors">Keahlian</a>
+            <a href="#proyek" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-textmain hover:bg-pinksoft hover:text-pinkaccent transition-colors">Proyek</a>
+            <div class="pt-2 px-2">
+                <a href="#kontak" class="mobile-link block w-full text-center px-5 py-3 rounded-full bg-pinkaccent text-white font-semibold shadow-soft">
+                    Kontak Saya
+                </a>
+            </div>
+        </div>
     </header>
- 
-    <!-- Bagian Profil -->
-    <section style="
-        text-align: center;
-        padding: 30px 20px;
-        background-color: white;
-        margin: 20px auto;
-        max-width: 700px;
-        border-radius: 12px;
-    ">
-        <img
-            src="kirana.jpg"
-            alt="Foto profil"
-            style="
-                width: 150px;
-                height: 150px;
-                border-radius: 50%;
-                border: 4px solid #d470a2;
-            "
-        >
- 
-        <h2 style="color: #d470a2;">
-            KIRANA ANGIE AIRAMICHAELA
-        </h2>
- 
-        <p style="line-height: 1.8;">
-            Halo! saya Kirana Angie Airamichaela, seorang siswi SMA yang memiliki minat besar dalam bidang ekonomi, bisnis, dan pasar keuangan. Saya senang menganalisis informasi, memahami berbagai sudut pandang, serta mencari solusi praktis untuk menyelesaikan masalah. 
-        </p>
-    </section>
- 
-    <!-- Bagian Keahlian -->
-   
-<!-- Bagian Kemampuan Akademik -->
-<section style="
-    background-color: white;
-    padding: 25px;
-    margin: 20px auto;
-    max-width: 700px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-">
- 
-    <h2 style="
-        color: #d470a2;
-        text-align: center;
-        margin-top: 0;
-    ">
-        Kemampuan Akademik
-    </h2>
- 
-    <p style="
-        text-align: center;
-        color: #64748b;
-        line-height: 1.6;
-    ">
-        Mata pelajaran yang saya pelajari dan
-        kembangkan selama menempuh pendidikan di SMA.
-    </p>
- 
-    <!-- Matematika -->
-    <div style="
-        background-color: #eff6ff;
-        padding: 15px;
-        margin: 15px 0;
-        border-radius: 10px;
-        border-left: 5px solid #2563eb;
-    ">
-        <h3 style="margin-top: 0; color: #1d4ed8;">
-            📐 Matematika
-        </h3>
-        <p>
-            Mampu memahami konsep matematika,
-            melakukan perhitungan, dan menyelesaikan soal.
-        </p>
-        <div style="
-            background-color: #dbeafe;
-            height: 10px;
-            border-radius: 10px;
-        ">
-            <div style="
-                background-color: #2563eb;
-                width: 80%;
-                height: 10px;
-                border-radius: 10px;
-            "></div>
-        </div>
-        <p style="font-size: 13px; color: #475569;">
-            Contoh penguasaan: 80%
-        </p>
-    </div>
- 
-    <!-- Bahasa Indonesia -->
-    <div style="
-        background-color: #f0fdfa;
-        padding: 15px;
-        margin: 15px 0;
-        border-radius: 10px;
-        border-left: 5px solid #0d9488;
-    ">
-        <h3 style="margin-top: 0; color: #0f766e;">
-            📚 Bahasa Indonesia
-        </h3>
-        <p>
-            Mampu memahami bacaan, menulis teks,
-            dan menyampaikan pendapat dengan baik.
-        </p>
-        <div style="
-            background-color: #ccfbf1;
-            height: 10px;
-            border-radius: 10px;
-        ">
-            <div style="
-                background-color: #0d9488;
-                width: 85%;
-                height: 10px;
-                border-radius: 10px;
-            "></div>
-        </div>
-        <p style="font-size: 13px; color: #475569;">
-            Contoh penguasaan: 85%
-        </p>
-    </div>
- 
-    <!-- Bahasa Inggris -->
-    <div style="
-        background-color: #f5f3ff;
-        padding: 15px;
-        margin: 15px 0;
-        border-radius: 10px;
-        border-left: 5px solid #7c3aed;
-    ">
-        <h3 style="margin-top: 0; color: #6d28d9;">
-            🌎 Bahasa Inggris
-        </h3>
-        <p>
-            Mampu memahami kosakata, membaca teks,
-            dan melakukan percakapan sederhana.
-        </p>
-        <div style="
-            background-color: #ede9fe;
-            height: 10px;
-            border-radius: 10px;
-        ">
-            <div style="
-                background-color: #7c3aed;
-                width: 70%;
-                height: 10px;
-                border-radius: 10px;
-            "></div>
-        </div>
-        <p style="font-size: 13px; color: #475569;">
-            Contoh penguasaan: 70%
-        </p>
-    </div>
- 
-    <!-- Informatika -->
-    <div style="
-        background-color: #fff7ed;
-        padding: 15px;
-        margin: 15px 0;
-        border-radius: 10px;
-        border-left: 5px solid #ea580c;
-    ">
-        <h3 style="margin-top: 0; color: #c2410c;">
-            💻 Informatika
-        </h3>
-        <p>
-            Memahami dasar komputer, algoritma,
-            serta membuat halaman web dengan HTML dan CSS.
-        </p>
-        <div style="
-            background-color: #ffedd5;
-            height: 10px;
-            border-radius: 10px;
-        ">
-            <div style="
-                background-color: #ea580c;
-                width: 90%;
-                height: 10px;
-                border-radius: 10px;
-            "></div>
-        </div>
-        <p style="font-size: 13px; color: #475569;">
-            Contoh penguasaan: 90%
-        </p>
-    </div>
- 
-</section>
- 
 
-    <!-- Bagian Proyek -->
-   
-<!-- Bagian Proyek dan Karya Saya -->
-<section style="
-    background-color: white;
-    padding: 25px;
-    margin: 20px auto;
-    max-width: 700px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-">
- 
-    <h2 style="
-        color: #d470a2;
-        text-align: center;
-        margin-top: 0;
-    ">
-        Proyek dan Karya Saya
-    </h2>
- 
-    <p style="
-        color: #64748b;
-        text-align: center;
-        line-height: 1.6;
-    ">
-        Berikut beberapa proyek dan karya yang saya
-        kerjakan selama belajar di SMA.
-    </p>
- 
-    <!-- Proyek 1 -->
-    <div style="
-        background-color: #eff6ff;
-        padding: 18px;
-        margin: 18px 0;
-        border-radius: 10px;
-        border-left: 5px solid #2563eb;
-    ">
-        <p style="
-            color: #2563eb;
-            font-size: 13px;
-            font-weight: bold;
-            margin-top: 0;
-        ">
-            INFORMATIKA
-        </p>
- 
-        <h3>Website Portofolio Pribadi</h3>
- 
-        <p style="line-height: 1.7;">
-            Membuat website yang menampilkan profil,
-            kemampuan akademik, dan karya pribadi
-            menggunakan HTML dan CSS Inline.
-        </p>
- 
-        <p style="font-size: 13px; color: #475569;">
-            Kemampuan: HTML, CSS, desain web.
-        </p>
- 
-        <a href="https://example.com"
-           style="
-               display: inline-block;
-               background-color: #2563eb;
-               color: white;
-               padding: 10px 16px;
-               border-radius: 6px;
-               text-decoration: none;
-           ">
-            Lihat Proyek
-        </a>
-    </div>
- 
-    <!-- Proyek 2 -->
-    <div style="
-        background-color: #f0fdfa;
-        padding: 18px;
-        margin: 18px 0;
-        border-radius: 10px;
-        border-left: 5px solid #0d9488;
-    ">
-        <p style="
-            color: #0d9488;
-            font-size: 13px;
-            font-weight: bold;
-            margin-top: 0;
-        ">
-            IPA / BIOLOGI
-        </p>
- 
-        <h3>Poster Peduli Lingkungan</h3>
- 
-        <p style="line-height: 1.7;">
-            Membuat poster edukasi tentang pentingnya
-            menjaga kebersihan dan mengurangi sampah
-            plastik di lingkungan sekolah.
-        </p>
- 
-        <p style="font-size: 13px; color: #475569;">
-            Kemampuan: riset, desain, komunikasi.
-        </p>
- 
-        <a href="poster.html"
-           style="
-               display: inline-block;
-               background-color: #0d9488;
-               color: white;
-               padding: 10px 16px;
-               border-radius: 6px;
-               text-decoration: none;
-           ">
-            Lihat Karya
-        </a>
-    </div>
- 
-    <!-- Proyek 3 -->
-    <div style="
-        background-color: #fff7ed;
-        padding: 18px;
-        margin: 18px 0;
-        border-radius: 10px;
-        border-left: 5px solid #ea580c;
-    ">
-        <p style="
-            color: #c2410c;
-            font-size: 13px;
-            font-weight: bold;
-            margin-top: 0;
-        ">
-            MATEMATIKA
-        </p>
- 
-        <h3>Survei Kebiasaan Belajar</h3>
- 
-        <p style="line-height: 1.7;">
-            Mengumpulkan data kebiasaan belajar teman
-            sekelas, menyajikannya dalam grafik, dan
-            membuat kesimpulan sederhana.
-        </p>
- 
-        <p style="font-size: 13px; color: #475569;">
-            Kemampuan: pengolahan data, grafik, analisis.
-        </p>
- 
-        <a href="survei.html"
-           style="
-               display: inline-block;
-               background-color: #ea580c;
-               color: white;
-               padding: 10px 16px;
-               border-radius: 6px;
-               text-decoration: none;
-           ">
-            Lihat Proyek
-        </a>
-    </div>
- 
-</section>
- 
-    <!-- Bagian Kontak -->
-   
-<!-- Bagian Hubungi Saya -->
-<section style="
-    background-color: #0f172a;
-    color: white;
-    padding: 35px 22px;
-    margin: 20px auto;
-    max-width: 660px;
-    border-radius: 18px;
-    text-align: center;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-">
- 
-    <h2 style="
-        font-size: 28px;
-        margin-top: 0;
-        margin-bottom: 10px;
-    ">
-        Hubungi Saya
-    </h2>
- 
-    <p style="
-        color: #cbd5e1;
-        line-height: 1.7;
-        margin-bottom: 28px;
-    ">
-        Terima kasih sudah mengunjungi portofolio saya.
-        Mari terhubung dan berbagi ide bersama!
-    </p>
- 
-    <!-- Tombol WhatsApp -->
-    <a
-        href="https://wa.me/6281234567890"
-        target="_blank"
-        rel="noopener noreferrer"
-        style="
-            display: block;
-            background-color: #16a34a;
-            color: white;
-            padding: 16px;
-            margin: 12px 0;
-            border-radius: 12px;
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: bold;
-        "
-    >
-        💬 WhatsApp
-        <span style="
-            display: block;
-            font-size: 12px;
-            font-weight: normal;
-            margin-top: 5px;
-        ">
-            Chat langsung dengan saya
-        </span>
-    </a>
- 
-    <!-- Tombol Instagram -->
-    <a
-        href="https://www.instagram.com/USERNAME_KAMU/"
-        target="_blank"
-        rel="noopener noreferrer"
-        style="
-            display: block;
-            background-color: #c026d3;
-            color: white;
-            padding: 16px;
-            margin: 12px 0;
-            border-radius: 12px;
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: bold;
-        "
-    >
-        📸 Instagram
-        <span style="
-            display: block;
-            font-size: 12px;
-            font-weight: normal;
-            margin-top: 5px;
-        ">
-            Lihat aktivitas dan karya saya
-        </span>
-    </a>
- 
-    <!-- Tombol Email -->
-    <a
-        href="mailto:emailkamu@gmail.com"
-        style="
-            display: block;
-            background-color: #2563eb;
-            color: white;
-            padding: 16px;
-            margin: 12px 0;
-            border-radius: 12px;
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: bold;
-        "
-    >
-        ✉️ Email
-        <span style="
-            display: block;
-            font-size: 12px;
-            font-weight: normal;
-            margin-top: 5px;
-        ">
-            Kirim pesan melalui email
-        </span>
-    </a>
- 
-    <p style="
-        color: #94a3b8;
-        font-size: 12px;
-        margin-top: 25px;
-        margin-bottom: 0;
-    ">
-        © 2026 Nama Kamu | Portofolio Pribadi
-    </p>
- 
-</section>
- 
+    <main>
+        <!-- ==================== 2. HERO SECTION ==================== -->
+        <section id="beranda" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+            <!-- Dekorasi Latar Belakang Organik -->
+            <div class="absolute top-20 -left-24 w-72 h-72 bg-pinksoft rounded-full mix-blend-multiply filter blur-3xl opacity-80 pointer-events-none"></div>
+            <div class="absolute bottom-10 -right-24 w-96 h-96 bg-pinkblush/50 rounded-full mix-blend-multiply filter blur-3xl opacity-70 pointer-events-none"></div>
 
-    <!-- Bagian Footer -->
-    <footer style="
-        background-color: #1e293b;
-        color: white;
-        text-align: center;
-        padding: 18px;
-        margin-top: 30px;
-    ">
-        <p style="margin: 0;">
-            &copy; 2026 Fiersa Besari. Dibuat dengan HTML dan CSS Inline.
-        </p>
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                    <!-- Kolom Teks Sapaan -->
+                    <div class="lg:col-span-7 text-center lg:text-left reveal active">
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-textmain leading-tight mb-4">
+                            Halo, Saya <br class="hidden sm:inline">
+                            <br>
+                            <span class="font-serif italic text-pinkaccent">Kirana Angie Airamichaela</span>
+                        </h1>
+
+                        <h2 class="text-lg sm:text-xl font-semibold text-textmuted mb-6">
+                            Pelajar | Future Economist
+                        </h2>
+
+                        <p class="text-base sm:text-lg text-textmuted leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+                            Selamat datang di ruang personal saya. Website ini merupakan representasi dari perjalanan akademik, kemampuan, minat, serta berbagai pengalaman yang telah saya kumpulkan selama menempuh pendidikan.
+                        </p>
+                    </div>
+
+                    <!-- Kolom Foto Profil / Ilustrasi Berbingkai Estetik -->
+                    <div class="lg:col-span-5 flex justify-center reveal active">
+                        <div class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
+                            <!-- Lapisan Bentuk Organik di Belakang -->
+                            <div class="absolute inset-0 bg-gradient-to-tr from-pinkblush to-pinksoft blob-frame rotate-6 scale-105 animate-float"></div>
+                            <div class="absolute inset-0 border-2 border-pinkaccent/30 blob-frame -rotate-6 scale-105"></div>
+                            
+                            <!-- Bingkai Foto Utama -->
+                            <div class="relative w-full h-full overflow-hidden blob-frame bg-pinksoft shadow-soft border-4 border-white">
+                                <img src="kirana.jpg" 
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x600/FFE4E9/EC407A?text=Kirana+Angie';"
+                                    alt="Foto Profil Kirana Angie" 
+                                    class="w-full h-full object-cover object-center">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. TENTANG SAYA (ABOUT) ==================== -->
+        <section id="tentang" class="py-20 bg-white/70 border-y border-pinksoft">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Bagian Cerita Latar Belakang -->
+                    <div class="lg:col-span-8 reveal">
+                        <span class="text-xs font-bold uppercase tracking-widest text-pinkaccent mb-2 block">Tentang Saya</span>
+                        <div class="space-y-4 text-textmuted leading-relaxed">
+                            <p>Halo! Saya Kirana Angie, seorang pelajar SMA yang memiliki ketertarikan dalam bidang ekonomi, bisnis, dan keuangan. Saya senang mempelajari bagaimana suatu sistem bekerja, memahami berbagai permasalahan, serta mencari solusi melalui pemikiran yang logis dan terstruktur.</p>
+                            <p>Saya menggambarkan diri sebagai individu yang teliti, bertanggung jawab, terorganisir, dan berorientasi pada tujuan. Saya senang menganalisis informasi, memahami berbagai sudut pandang, serta mencari solusi praktis untuk menyelesaikan masalah.</p>
+                            <p>Saya juga memiliki semangat untuk terus mengembangkan kemampuan, baik dalam bidang akademik maupun keterampilan personal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. KEAHLIAN (SKILLS) ==================== -->
+        <section id="keahlian" class="py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header Bagian -->
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-pinkaccent mb-2 block">Keahlian &amp; Perangkat</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-textmain mb-4">
+                        Keahlian yang Saya <span class="font-serif italic text-pinkaccent">Kuasai</span>
+                    </h2>
+                    <p class="text-textmuted">
+                        Kombinasi kemampuan berpikir kritis, analisis ekonomi, dan keterampilan teknis yang didukung oleh ketelitian, kreativitas, serta pendekatan logis dalam menyelesaikan berbagai tantangan akademik dan praktis.
+                    </p>
+                </div>
+
+                <!-- Tab Kategori Interaktif -->
+                <div class="flex justify-center gap-3 mb-10 reveal" role="tablist">
+                    <button data-skill-tab="semua" class="skill-tab-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-pinkaccent text-white shadow-soft transition-all">
+                        Semua Keahlian
+                    </button>
+                    <button data-skill-tab="soft" class="skill-tab-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-textmuted border border-pinksoft hover:border-pinkblush transition-all">
+                        Soft Skills
+                    </button>
+                    <button data-skill-tab="hard" class="skill-tab-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-textmuted border border-pinksoft hover:border-pinkblush transition-all">
+                        Hard Skills
+                    </button>
+                    <button data-skill-tab="akademik" class="skill-tab-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-textmuted border border-pinksoft hover:border-pinkblush transition-all">
+                        Akademik
+                    </button>
+                </div>
+
+                <!-- Grid Kartu Keahlian -->
+                <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                    <!-- Kartu 1: Berpikir Kritis -->
+                    <div data-skill-category="soft" class="skill-card p-6 rounded-3xl bg-white border border-pinksoft shadow-card hover:shadow-soft hover:border-pinkblush transition-all duration-300 group">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-pinksoft/80 text-pinkaccent flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                </svg>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-pinksoft/70 text-pinkaccent text-xs font-semibold">92%</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-textmain mb-2">Berpikir Kritis</h3>
+                        <p class="text-sm text-textmuted leading-relaxed mb-5">
+                            Mampu menganalisis informasi, mempertimbangkan berbagai sudut pandang, dan mengambil keputusan secara logis.
+                        </p>
+                        <div class="w-full h-2 bg-pinksoft rounded-full overflow-hidden">
+                            <div class="h-full bg-pinkaccent rounded-full" style="width: 92%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu 2: Ketelitian -->
+                    <div data-skill-category="soft" class="skill-card p-6 rounded-3xl bg-white border border-pinksoft shadow-card hover:shadow-soft hover:border-pinkblush transition-all duration-300 group">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-pinksoft/80 text-pinkaccent flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-pinksoft/70 text-pinkaccent text-xs font-semibold">90%</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-textmain mb-2">Ketelitian</h3>
+                        <p class="text-sm text-textmuted leading-relaxed mb-5">
+                            Memperhatikan detail dan mengutamakan ketepatan dalam mengerjakan sesuatu.
+                        </p>
+                        <div class="w-full h-2 bg-pinksoft rounded-full overflow-hidden">
+                            <div class="h-full bg-pinkaccent rounded-full" style="width: 90%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu 3: Pemecahan Masalah -->
+                    <div data-skill-category="soft" class="skill-card p-6 rounded-3xl bg-white border border-pinksoft shadow-card hover:shadow-soft hover:border-pinkblush transition-all duration-300 group">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-pinksoft/80 text-pinkaccent flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+                                </svg>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-pinksoft/70 text-pinkaccent text-xs font-semibold">92%</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-textmain mb-2">Pemecahan Masalah</h3>
+                        <p class="text-sm text-textmuted leading-relaxed mb-5">
+                            Cenderung mencari solusi yang praktis, efektif, dan terstruktur ketika menghadapi masalah.
+                        </p>
+                        <div class="w-full h-2 bg-pinksoft rounded-full overflow-hidden">
+                            <div class="h-full bg-pinkaccent rounded-full" style="width: 92%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Hard Skill 1: Microsoft Word & Excel -->
+                    <div data-skill-category="hard" class="skill-card p-6 rounded-3xl bg-white border border-pinksoft shadow-card hover:shadow-soft hover:border-pinkblush transition-all duration-300 group">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-pinksoft/80 text-pinkaccent flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-pinksoft/70 text-pinkaccent text-xs font-semibold">80%</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-textmain mb-2">Microsoft Word &amp; Excel</h3>
+                        <p class="text-sm text-textmuted leading-relaxed mb-5">
+                            Mampu membuat dan mengatur dokumen, menyusun tabel, serta mengolah data menggunakan fitur dan rumus dasar.
+                        </p>
+                        <div class="w-full h-2 bg-pinksoft rounded-full overflow-hidden">
+                            <div class="h-full bg-pinkaccent rounded-full" style="width: 80%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Hard Skill 2: Canva -->
+                    <div data-skill-category="hard" class="skill-card p-6 rounded-3xl bg-white border border-pinksoft shadow-card hover:shadow-soft hover:border-pinkblush transition-all duration-300 group">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-pinksoft/80 text-pinkaccent flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                                </svg>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-pinksoft/70 text-pinkaccent text-xs font-semibold">85%</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-textmain mb-2">Canva</h3>
+                        <p class="text-sm text-textmuted leading-relaxed mb-5">
+                            Mampu membuat desain visual, presentasi, dan berbagai materi digital dengan tampilan yang menarik dan terstruktur.
+                        </p>
+                        <div class="w-full h-2 bg-pinksoft rounded-full overflow-hidden">
+                            <div class="h-full bg-pinkaccent rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Hard Skill 3: HTML & CSS Dasar -->
+                    <div data-skill-category="hard" class="skill-card p-6 rounded-3xl bg-white border border-pinksoft shadow-card hover:shadow-soft hover:border-pinkblush transition-all duration-300 group">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-pinksoft/80 text-pinkaccent flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                                </svg>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-pinksoft/70 text-pinkaccent text-xs font-semibold">55%</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-textmain mb-2">HTML &amp; CSS Dasar</h3>
+                        <p class="text-sm text-textmuted leading-relaxed mb-5">
+                            Memahami dasar pembuatan dan pengaturan tampilan halaman website menggunakan HTML dan CSS.
+                        </p>
+                        <div class="w-full h-2 bg-pinksoft rounded-full overflow-hidden">
+                            <div class="h-full bg-pinkaccent rounded-full" style="width: 55%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Akademik Skill 1: Ekonomi -->
+                    <div data-skill-category="akademik" class="skill-card p-6 rounded-3xl bg-white border border-pinksoft shadow-card hover:shadow-soft hover:border-pinkblush transition-all duration-300 group">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-pinksoft/80 text-pinkaccent flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                                </svg>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-pinksoft/70 text-pinkaccent text-xs font-semibold">92%</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-textmain mb-2">Ekonomi</h3>
+                        <p class="text-sm text-textmuted leading-relaxed mb-5">
+                            Mampu memahami konsep ekonomi, menganalisis fenomena ekonomi, serta mengidentifikasi permasalahan dalam kegiatan ekonomi.
+                        </p>
+                        <div class="w-full h-2 bg-pinksoft rounded-full overflow-hidden">
+                            <div class="h-full bg-pinkaccent rounded-full" style="width: 92%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Akademik Skill 2: Bahasa Indonesia & Inggris -->
+                    <div data-skill-category="akademik" class="skill-card p-6 rounded-3xl bg-white border border-pinksoft shadow-card hover:shadow-soft hover:border-pinkblush transition-all duration-300 group">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-pinksoft/80 text-pinkaccent flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                                </svg>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-pinksoft/70 text-pinkaccent text-xs font-semibold">90%</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-textmain mb-2">Bahasa (Indonesia &amp; Inggris)</h3>
+                        <p class="text-sm text-textmuted leading-relaxed mb-5">
+                            Mampu memahami informasi, menyusun tulisan, serta mengomunikasikan ide secara lisan maupun tertulis dalam kedua bahasa.
+                        </p>
+                        <div class="w-full h-2 bg-pinksoft rounded-full overflow-hidden">
+                            <div class="h-full bg-pinkaccent rounded-full" style="width: 90%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Akademik Skill 3: Matematika -->
+                    <div data-skill-category="akademik" class="skill-card p-6 rounded-3xl bg-white border border-pinksoft shadow-card hover:shadow-soft hover:border-pinkblush transition-all duration-300 group">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-pinksoft/80 text-pinkaccent flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-pinksoft/70 text-pinkaccent text-xs font-semibold">67%</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-textmain mb-2">Matematika</h3>
+                        <p class="text-sm text-textmuted leading-relaxed mb-5">
+                            Mampu memahami konsep perhitungan, mengolah angka, serta menerapkan penalaran matematis dalam menyelesaikan permasalahan.
+                        </p>
+                        <div class="w-full h-2 bg-pinksoft rounded-full overflow-hidden">
+                            <div class="h-full bg-pinkaccent rounded-full" style="width: 67%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. PROYEK PILIHAN (PORTFOLIO) ==================== -->
+        <section id="proyek" class="py-20 bg-white/70 border-y border-pinksoft">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header Bagian -->
+                <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-pinkaccent mb-2 block">Portofolio Pilihan</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-textmain mb-4">
+                        Karya <span class="font-serif italic text-pinkaccent">&amp;</span>
+                        <span class="text-3xl sm:text-4xl font-bold text-textmain mb-4"> Proyek </span>
+                    </h2>
+                    <p class="text-textmuted">
+                        Beberapa proyek pilihan yang telah saya kerjakan. Klik pada kartu proyek untuk melihat studi kasus dan detail selengkapnya.
+                    </p>
+                </div>
+
+                <!-- Filter Kategori Proyek -->
+                <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12 reveal">
+                    <button data-filter="all" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-pinkaccent text-white shadow-soft transition-all">
+                        Semua
+                    </button>
+                    <button data-filter="teknologi" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-textmuted border border-pinksoft hover:border-pinkblush transition-all">
+                        Teknologi &amp; Pemrograman
+                    </button>
+                    <button data-filter="pengolahan-data" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-textmuted border border-pinksoft hover:border-pinkblush transition-all">
+                        Pengolahan Data
+                    </button>
+                    <button data-filter="desain-grafis" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-textmuted border border-pinksoft hover:border-pinkblush transition-all">
+                        Desain Grafis
+                    </button>
+                </div>
+
+                <!-- Grid Kartu Proyek (Dirender via JavaScript agar dinamis dengan Modal) -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
+                    <!-- Kartu proyek akan diisi oleh script -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. KONTAK & SOSIAL MEDIA ==================== -->
+        <section id="kontak" class="py-20 relative overflow-hidden">
+            <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-pinksoft rounded-full filter blur-3xl opacity-70 pointer-events-none"></div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="bg-white rounded-[2rem] border border-pinksoft shadow-soft p-6 sm:p-10 lg:p-12 reveal">
+                    <div class="max-w-2xl">
+                        <span class="text-xs font-bold uppercase tracking-widest text-pinkaccent mb-2 block">Kontak Saya</span>
+                        <p class="text-textmuted leading-relaxed mb-8">
+                            Apakah Anda ingin berdiskusi mengenai proyek, kolaborasi, atau sekadar menyapa? Jangan ragu untuk menghubungi saya melalui informasi kontak atau media sosial di bawah ini.
+                        </p>
+
+                        <!-- Detail Kontak Langsung -->
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-center gap-4">
+                                <div class="w-11 h-11 rounded-2xl bg-pinksoft text-pinkaccent flex items-center justify-center shrink-0">
+                                    <i class="fa-regular fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-textmuted">Email</p>
+                                    <p class="text-sm font-semibold text-textmain">kiranaangie20@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-11 h-11 rounded-2xl bg-pinksoft text-pinkaccent flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-textmuted">Lokasi</p>
+                                    <p class="text-sm font-semibold text-textmain">Bogor, Indonesia</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tautan Media Sosial (Hanya WhatsApp & Instagram) -->
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-textmuted mb-3">Temukan Saya di</p>
+                            <div class="flex items-center gap-3">
+                                <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-11 h-11 rounded-full bg-pinkbg hover:bg-pinkaccent text-textmain hover:text-white border border-pinksoft flex items-center justify-center transition-all duration-300 hover:-translate-y-1">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                </a>
+                                <a href="https://instagram.com/kieranaths" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-11 h-11 rounded-full bg-pinkbg hover:bg-pinkaccent text-textmain hover:text-white border border-pinksoft flex items-center justify-center transition-all duration-300 hover:-translate-y-1">
+                                    <i class="fa-brands fa-instagram text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER RAPI ==================== -->
+    <footer class="bg-white border-t border-pinksoft py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="font-serif font-bold text-lg text-textmain">Kirana Angie<span class="text-pinkaccent">.</span></span>
+            </div>
+            
+            <p class="text-sm text-textmuted text-center">
+                &copy; 2026 Kirana Angie. Dirancang dengan penuh <i class="fa-solid fa-heart text-pinkaccent mx-0.5"></i> &amp; ketelitian.
+            </p>
+
+            <a href="#beranda" class="inline-flex items-center gap-1.5 text-sm font-semibold text-pinkaccent hover:text-pinkdark transition-colors">
+                <span>Kembali ke Atas</span>
+                <i class="fa-solid fa-arrow-up text-xs"></i>
+            </a>
+        </div>
     </footer>
- 
+
+    <!-- ==================== MODAL DETAIL PROYEK ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-textmain/40 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-pinksoft relative animate-[fadeIn_0.25s_ease-out]">
+            <!-- Tombol Tutup Modal -->
+            <button id="close-modal-btn" aria-label="Tutup Detail Proyek" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/95 hover:bg-pinksoft text-textmain flex items-center justify-center shadow-card transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- Gambar Proyek (Tampil utuh tanpa terpotong) -->
+            <div id="modal-img-wrapper" class="w-full bg-pinkbg/70 flex items-center justify-center p-4 sm:p-6 border-b border-pinksoft">
+                <img id="modal-img" src="" alt="Preview Proyek" class="max-h-[62vh] w-auto max-w-full object-contain rounded-2xl shadow-card">
+            </div>
+
+            <!-- Konten Detail Proyek -->
+            <div class="p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span id="modal-category" class="px-3.5 py-1 rounded-full bg-pinksoft text-pinkaccent text-xs font-bold uppercase tracking-wider">Kategori</span>
+                </div>
+
+                <h3 id="modal-title" class="text-2xl sm:text-3xl font-bold text-textmain mb-3">Judul Proyek</h3>
+                
+                <p id="modal-description" class="text-textmuted leading-relaxed mb-6">
+                    Deskripsi lengkap proyek akan tampil di sini.
+                </p>
+
+                <!-- Teknologi yang Digunakan -->
+                <div class="mb-6">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-textmuted mb-2.5">Teknologi &amp; Perangkat</h4>
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Tombol Aksi Modal -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-2 border-t border-pinksoft">
+                    <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-5 rounded-full bg-pinkaccent hover:bg-pinkdark text-white text-sm font-semibold text-center shadow-soft transition-colors flex items-center justify-center gap-2">
+                        <span>Lihat Proyek Lebih Lengkap</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                    <button id="close-modal-bottom" class="py-3 px-6 rounded-full bg-pinkbg hover:bg-pinksoft text-textmain text-sm font-semibold transition-colors">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LOGIKA JAVASCRIPT INTERAKTIF ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. DATA PROYEK PORTOFOLIO
+            // Silakan ganti nilai `discussUrl` pada masing-masing proyek sesuai URL tujuanmu
+            const projectsData = [
+                {
+                    id: 1,
+                    title: 'Running Text Arduino Uno',
+                    category: 'teknologi',
+                    categoryLabel: 'Teknologi & Pemrograman',
+                    shortDesc: 'Proyek pembuatan tampilan teks berjalan menggunakan Arduino sebagai mikrokontroler. Karya ini menerapkan dasar pemrograman dan rangkaian elektronik untuk menampilkan informasi secara otomatis.',
+                    fullDesc: 'Proyek pembuatan tampilan teks berjalan menggunakan Arduino sebagai mikrokontroler. Karya ini menerapkan dasar pemrograman dan rangkaian elektronik untuk menampilkan informasi secara otomatis.',
+                    tags: ['Arduino', 'LCD/LED Display'],
+                    discussUrl: 'https://wokwi.com/projects/479144089645580289'
+                },
+                {
+                    id: 2,
+                    title: 'RFID Arduino',
+                    category: 'teknologi',
+                    categoryLabel: 'Teknologi & Pemrograman',
+                    shortDesc: 'Proyek penerapan teknologi Radio Frequency Identification (RFID) menggunakan Arduino untuk membaca dan mengenali kartu atau tag melalui sensor RFID.',
+                    fullDesc: 'Proyek penerapan teknologi Radio Frequency Identification (RFID) menggunakan Arduino untuk membaca dan mengenali kartu atau tag melalui sensor RFID.',
+                    tags: ['Arduino', 'RFID Module'],
+                    discussUrl: 'https://wokwi.com/projects/481014983707223041'
+                },
+                {
+                    id: 3,
+                    title: 'Task Tracker',
+                    category: 'pengolahan-data',
+                    categoryLabel: 'Pengolahan Data',
+                    shortDesc: 'Pembuatan lembar pengelolaan tugas menggunakan Microsoft Excel untuk mencatat daftar pekerjaan, mengatur prioritas, serta memantau tenggat waktu (deadline). Sistem ini membantu menentukan tugas yang perlu diselesaikan terlebih dahulu agar pekerjaan menjadi lebih terstruktur dan terorganisir.',
+                    fullDesc: 'Pembuatan lembar pengelolaan tugas menggunakan Microsoft Excel untuk mencatat daftar pekerjaan, mengatur prioritas, serta memantau tenggat waktu (deadline). Sistem ini membantu menentukan tugas yang perlu diselesaikan terlebih dahulu agar pekerjaan menjadi lebih terstruktur dan terorganisir.',
+                    tags: ['Microsoft Excel'],
+                    discussUrl: 'https://docs.google.com/spreadsheets/d/101M51GQGkqX2APRTD4WDo_7BsI5vseNPRwh4j_4Y4eU/edit?usp=drivesdk'
+                },
+                {
+                    id: 4,
+                    title: 'Poster Film Pendek "Berlayar Tanpa Peta"',
+                    category: 'desain-grafis',
+                    categoryLabel: 'Desain Grafis',
+                    image: 'film.jpg',
+                    fallback: 'https://placehold.co/800x1000/F8BBD0/2D2327?text=Poster+Film',
+                    shortDesc: 'Merupakan bagian dari proyek pembuatan film pendek yang diselenggarakan oleh sekolah. Saya tergabung dalam tim IT kelas dengan tanggung jawab mengedit dan mengembangkan desain poster film berjudul "Berlayar Tanpa Peta" sebagai media visual untuk merepresentasikan film tersebut.',
+                    fullDesc: 'Merupakan bagian dari proyek pembuatan film pendek yang diselenggarakan oleh sekolah. Saya tergabung dalam tim IT kelas dengan tanggung jawab mengedit dan mengembangkan desain poster film berjudul "Berlayar Tanpa Peta" sebagai media visual untuk merepresentasikan film tersebut.',
+                    tags: ['Canva'],
+                    hideDiscussButton: true
+                },
+                {
+                    id: 5,
+                    title: 'Poster Teater "Descent of The Fallen"',
+                    category: 'desain-grafis',
+                    categoryLabel: 'Desain Grafis',
+                    image: 'teater.jpg',
+                    fallback: 'https://placehold.co/800x1000/FFE4E9/EC407A?text=Poster+Teater',
+                    shortDesc: 'Merupakan bagian dari proyek pertunjukan teater kelas yang diproduksi oleh Elvione Theater. Saya tergabung dalam tim IT dengan tanggung jawab mengedit dan mengembangkan poster pertunjukan berjudul "Descent of the Fallen" untuk mendukung identitas visual serta kebutuhan publikasi teater.',
+                    fullDesc: 'Merupakan bagian dari proyek pertunjukan teater kelas yang diproduksi oleh Elvione Theater. Saya tergabung dalam tim IT dengan tanggung jawab mengedit dan mengembangkan poster pertunjukan berjudul "Descent of the Fallen" untuk mendukung identitas visual serta kebutuhan publikasi teater.',
+                    tags: ['Canva'],
+                    hideDiscussButton: true
+                },
+                {
+                    id: 6,
+                    title: 'Undangan Digital',
+                    category: 'desain-grafis',
+                    categoryLabel: 'Desain Grafis',
+                    shortDesc: 'Perancangan undangan digital untuk perayaan ulang tahun Sweet Seventeen saya. Seluruh proses pengerjaan, mulai dari penentuan konsep, pemilihan elemen visual, pengaturan tata letak, hingga penyuntingan desain, dilakukan secara mandiri.',
+                    fullDesc: 'Perancangan undangan digital untuk perayaan ulang tahun Sweet Seventeen saya. Seluruh proses pengerjaan, mulai dari penentuan konsep, pemilihan elemen visual, pengaturan tata letak, hingga penyuntingan desain, dilakukan secara mandiri.',
+                    tags: ['Canva','Pinterest'],
+                    discussUrl: 'https://mrkamal.my.canva.site/kiraturns7teen'
+                }
+            ];
+
+            // 2. RENDER KARTU PROYEK & FILTER KATEGORI
+            const projectsGrid = document.getElementById('projects-grid');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+
+            function renderProjects(filterCategory = 'all') {
+                projectsGrid.innerHTML = '';
+                
+                const filtered = filterCategory === 'all' 
+                    ? projectsData 
+                    : projectsData.filter(item => item.category === filterCategory);
+
+                filtered.forEach(project => {
+                    const tagsHtml = project.tags.slice(0, 3).map(tag => 
+                        `<span class="px-2.5 py-1 rounded-lg bg-pinkbg text-textmuted text-xs font-medium border border-pinksoft">${tag}</span>`
+                    ).join('');
+
+                    const card = document.createElement('article');
+                    card.className = 'group bg-white rounded-3xl border border-pinksoft overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 hover:-translate-y-1.5 flex flex-col cursor-pointer';
+                    card.setAttribute('data-project-id', project.id);
+
+                    card.innerHTML = `
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="mb-3">
+                                    <span class="px-3 py-1 rounded-full bg-pinksoft text-pinkaccent text-xs font-bold">
+                                        ${project.categoryLabel}
+                                    </span>
+                                </div>
+                                <h3 class="text-xl font-bold text-textmain group-hover:text-pinkaccent transition-colors mb-2">
+                                    ${project.title}
+                                </h3>
+                                <p class="text-sm text-textmuted line-clamp-2 mb-4">
+                                    ${project.shortDesc}
+                                </p>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap gap-1.5 mb-4">
+                                    ${tagsHtml}
+                                </div>
+                                <div class="pt-3 border-t border-pinksoft flex items-center justify-between text-sm font-semibold text-pinkaccent">
+                                    <span>Lihat Detail Proyek</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    card.addEventListener('click', () => openProjectModal(project));
+                    projectsGrid.appendChild(card);
+                });
+            }
+
+            renderProjects('all');
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => {
+                        b.classList.remove('bg-pinkaccent', 'text-white', 'shadow-soft');
+                        b.classList.add('bg-white', 'text-textmuted', 'border', 'border-pinksoft');
+                    });
+                    btn.classList.remove('bg-white', 'text-textmuted', 'border', 'border-pinksoft');
+                    btn.classList.add('bg-pinkaccent', 'text-white', 'shadow-soft');
+
+                    const selectedFilter = btn.getAttribute('data-filter');
+                    renderProjects(selectedFilter);
+                });
+            });
+
+            // 3. FILTER INTERAKTIF KEAHLIAN (SKILLS)
+            const skillTabBtns = document.querySelectorAll('.skill-tab-btn');
+            const skillCards = document.querySelectorAll('.skill-card');
+
+            skillTabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    skillTabBtns.forEach(b => {
+                        b.classList.remove('bg-pinkaccent', 'text-white', 'shadow-soft');
+                        b.classList.add('bg-white', 'text-textmuted', 'border', 'border-pinksoft');
+                    });
+                    btn.classList.remove('bg-white', 'text-textmuted', 'border', 'border-pinksoft');
+                    btn.classList.add('bg-pinkaccent', 'text-white', 'shadow-soft');
+
+                    const category = btn.getAttribute('data-skill-tab');
+                    skillCards.forEach(card => {
+                        if (category === 'semua' || card.getAttribute('data-skill-category') === category) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // 4. MODAL DETAIL PROYEK
+            const modal = document.getElementById('project-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const closeModalBottom = document.getElementById('close-modal-bottom');
+            const modalLiveLink = document.getElementById('modal-live-link');
+
+            function openProjectModal(project) {
+                const imgWrapper = document.getElementById('modal-img-wrapper');
+                const modalImg = document.getElementById('modal-img');
+
+                if (project.image && project.image.trim() !== '') {
+                    modalImg.src = project.image;
+                    modalImg.alt = `Preview ${project.title}`;
+                    modalImg.onerror = function() {
+                        if (project.fallback) {
+                            this.src = project.fallback;
+                        } else {
+                            imgWrapper.classList.add('hidden');
+                        }
+                    };
+                    imgWrapper.classList.remove('hidden');
+                } else {
+                    modalImg.src = '';
+                    modalImg.onerror = null;
+                    imgWrapper.classList.add('hidden');
+                }
+
+                document.getElementById('modal-category').textContent = project.categoryLabel;
+                document.getElementById('modal-title').textContent = project.title;
+                document.getElementById('modal-description').textContent = project.fullDesc;
+
+                const tagsContainer = document.getElementById('modal-tags');
+                tagsContainer.innerHTML = project.tags.map(tag => 
+                    `<span class="px-3 py-1 rounded-full bg-pinksoft text-pinkaccent text-xs font-semibold">${tag}</span>`
+                ).join('');
+
+                if (project.hideDiscussButton) {
+                    modalLiveLink.classList.add('hidden');
+                    modalLiveLink.removeAttribute('href');
+                } else {
+                    modalLiveLink.classList.remove('hidden');
+                    modalLiveLink.href = project.discussUrl || '#kontak';
+                }
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeProjectModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            closeModalBtn.addEventListener('click', closeProjectModal);
+            closeModalBottom.addEventListener('click', closeProjectModal);
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeProjectModal();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeProjectModal();
+                }
+            });
+
+            // 5. MENU NAVIGASI MOBILE
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-xmark');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                }
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                });
+            });
+
+            // 6. ANIMASI SCROLL REVEAL (INTERSECTION OBSERVER)
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+        });
+    </script>
 </body>
 </html>
- 
- 
